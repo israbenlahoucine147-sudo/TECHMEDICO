@@ -22,14 +22,24 @@ class LoginController extends Controller
     /**
      * Cette fonction gère la redirection personnalisée après connexion
      */
-    protected function authenticated(Request $request, $user)
-    {
-        // 1. Vérification si c'est l'ADMIN (Mets ton email admin ici)
-        if ($user->email == 'admin@techmedico.com') {
-            return redirect()->route('admin.dashboard');
-        }
-
-        // 2. Si c'est un Patient ou Médecin classique, redirection par défaut
-        return redirect('/');
+   protected function authenticated(Request $request, $user)
+{
+    // Admin
+    if ($user->email == 'admin@techmedico.com') {
+        return redirect()->route('admin.dashboard');
     }
+
+    // Médecin
+    if ($user->role === 'medecin') {
+        return redirect()->route('medecin'); // /medecin route
+    }
+
+    // Patient
+    if ($user->role === 'patient') {
+        return redirect()->route('patient'); // /patient route
+    }
+
+    // Fallback (if no role assigned)
+    return redirect('/');
+}
 }

@@ -7,6 +7,11 @@ use App\Http\Controllers\AiController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Http\Controllers\MedecinWebController;
+use App\Http\Controllers\PatientWebController;
+
+Route::get('/medecin', [MedecinWebController::class, 'index'])->name('medecin');
+Route::get('/patient', [PatientWebController::class, 'index'])->name('patient');
 
 /*
 |--------------------------------------------------------------------------
