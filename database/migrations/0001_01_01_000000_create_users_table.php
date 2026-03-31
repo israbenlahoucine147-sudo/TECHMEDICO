@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -18,6 +15,16 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             
+            // Champs personnalisés regroupés ici
+            $table->enum('role', ['patient', 'medecin', 'admin'])->default('patient');
+            $table->string('cne')->unique()->nullable();
+            $table->string('telephone')->nullable();
+            $table->string('ville')->nullable();
+            $table->string('adresse')->nullable();
+            $table->string('assurance')->nullable();
+            $table->string('specialite')->nullable();
+            $table->text('biographie')->nullable();
+
             $table->rememberToken();
             $table->timestamps();
         });
@@ -38,9 +45,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('users');

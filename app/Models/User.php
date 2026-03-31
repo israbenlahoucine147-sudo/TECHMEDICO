@@ -26,7 +26,9 @@ class User extends Authenticatable
     'password',
     'cne',       
     'telephone', 
-    'role',      
+    'role',  
+    'ville',       
+    'specialite',    
 ];
 
     /**
